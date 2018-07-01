@@ -13,16 +13,21 @@ SetWorkingDir %A_ScriptDir%     ; Ensures a consistent starting directory
 
 #Include obj2str.ahk
 #Include Exec.ahk
-#Include Launcher_forWindows.ahk
 #Include Launcher_DefAction.ahk
+#Include Launcher_forWindows.ahk
 
 
+;;Program Editor or IDE 
 #Include Launcher_forCHrome.ahk
 #Include Launcher_forIntelliJ.ahk
 #Include Launcher_forAndroidStudio.ahk
 #Include Launcher_forSourceInsight.ahk
 #Include Launcher_forNotepadPlus.ahk
 #Include Launcher_forSublimeText.ahk
+
+
+;;MSOffice & Document Common 
+#Include Launcher_forMSPowerPoint.ahk
 
 Return ; END OF AUTO-EXECUTE SECTION
 
@@ -103,8 +108,12 @@ ProgramSelect:
         MAP := SI
     }else if WinActive("ahk_exe sublime_text.exe")   {
         MAP := ST
-    }else if WinActive("ahk_exe chrome.exe")
+    }else if WinActive("ahk_exe chrome.exe")         {
         MAP := CH
+    }else if WinActive("ahk_class PPTFrameClass")    {
+        MAP := PP
+    }else
+        MAP := OS
 
     ;debug array
     ;MsgBox, 64, % MAP["name"] ,% MAP[proc] . "`n"
@@ -195,6 +204,12 @@ return
     WinGetActiveStats, Title, Width, Height, X, Y
     WPosX := X + Width / 3
     WPosY := Y + Height / 3
+    
+    ;; when windows, force to locate (600, 400)
+    if ( MAP == OS ) {
+        WPosX := 600
+        WPosY := 400
+    }
 
     Gui, Show, x%WPosX% y%WPosY%, % "Launcher - " . MAP["name"]
     Gui, Font
