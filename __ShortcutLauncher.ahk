@@ -40,6 +40,22 @@ LauncherGui := ""
 QueryEdit := ""
 CmdListBox := ""
 
+OnMessage(0x218, LauncherPowerBroadcast)
+
+LauncherPowerBroadcast(event, *) {
+    if (event = 6 || event = 7 || event = 18)
+        SetTimer(LauncherRestoreHotkeys, -2000)
+}
+
+LauncherRestoreHotkeys() {
+    if A_IsSuspended
+        return
+    InstallKeybdHook(true, true)
+    HotIf()
+    Hotkey("#q", "Off")
+    Hotkey("#q", "On")
+}
+
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Common logic ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
