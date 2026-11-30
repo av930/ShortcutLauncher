@@ -1,19 +1,7 @@
 SI := Map()
 SI["name"] := "SourceInsight v4.0"
-SI["prog"] := "sourceinsight4.exe"
-SI["clas"] := "si4_Frame"
+SI["win"]  := "ahk_class si4_Frame"
 SI["file"] := "SourceInsight"
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;; unique action list
-_SIAction(Menu, DelayMs, Key) {
-    ;;MsgBox(Menu, DelayMs, Key)
-    SendInput(Menu)
-
-    WinWaitActive("ahk_class #32770 ahk_exe " . SI["prog"])
-    SendInput("{delete}" Key)
-    WinWaitClose("ahk_class #32770 ahk_exe " . SI["prog"])
-}
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -24,10 +12,9 @@ _SIAction(Menu, DelayMs, Key) {
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Example
 ;; SI["fa"]             := ["^s"                                                                            ,"hotkey"]
-;; SI["fb"]             := ["sendinput, ^s"                                                         ,"single command"]
-;; SI["fc"]             := ["sendinput, ^+a `n sleep, 500 `n sendinput, {text}Close All"            ,"multi commands"]
-;; SI["fd"]             := [_SIAction.Bind( "^+a", 500, "{text}File Encoding" )                     ,"function call"]
-;; SI["fa"]             := SI["fb"]
+;; SI["fb"]             := [_OSKeys.Bind("^+a", 500, "{text}Close All")                ,"key sequence, number = sleep ms"]
+;; SI["fc"]             := [_OSPopupAction.Bind( "^+a", 500, "{text}File Encoding" )                ,"function call"]
+;; SI["fd"]             := SI["fa"]                                                                          ,alias
 
 
 
@@ -36,12 +23,12 @@ _SIAction(Menu, DelayMs, Key) {
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;;;;;; program
-SI["plist"]              := ["sendinput, !p `n sleep, 300 `n sendinput, o"                           ,"Project:Listup"]
+SI["plist"]              := [_OSKeys.Bind("!p", 300, "o")                                            ,"Project:Listup"]
 SI["pexit"]              := ["!+W"                                                                    ,"Project:Close"]
-SI["pset"]               := ["sendinput, !o `n sleep, 300 `n sendinput, p"                         ,"Program:Settings"]
+SI["pset"]               := [_OSKeys.Bind("!o", 300, "p")                                          ,"Program:Settings"]
 
-SI["pkey"]               := ["sendinput, !h `n sleep, 300 `n sendinput, c"             ,"Program:Key.Shortcut.Setting"]
-SI["pconf"]              := ["sendinput, !p `n sleep, 300 `n sendinput, i"                    ,"Project:Configuration"]
+SI["pkey"]               := [_OSKeys.Bind("!h", 300, "c")                              ,"Program:Key.Shortcut.Setting"]
+SI["pconf"]              := [_OSKeys.Bind("!p", 300, "i")                                     ,"Project:Configuration"]
 SI["psync"]              := ["!+s"                                                            ,"Project:Database.Sync"]
 
 
@@ -49,7 +36,7 @@ SI["psync"]              := ["!+s"                                              
 ;;;;;;;; file
 SI["fo"]                 := ["^o"                                                                         ,"File:Open"]
 SI["fr"]                 := ["^+o"                                                              ,"File:Reload.or.Sync"]
-SI["frecent"]            := ["sendinput, !f `n sleep, 300 `n sendinput, f"                         ,"File:Open.Recent"]
+SI["frecent"]            := [_OSKeys.Bind("!f", 300, "f")                                          ,"File:Open.Recent"]
 SI["fc"]                 := ["^w"                                                                        ,"File:Close"]
 SI["fca"]                := ["^+w"                                                                   ,"File:All.Close"]
 SI["fsa"]                := ["^!a"                                                                    ,"File:All.Save"]
@@ -88,7 +75,7 @@ SI["cindent"]            := ["^!i"                                              
 
 ;;;;;;;; windows
 SI["wfull"]              := ["{F11}"                                                       ,"Window:FullScreen.Toggle"]
-SI["wlist"]              := ["sendinput, !v `n sleep, 300 `n sendinput, p"                              ,"Window:List"]
+SI["wlist"]              := [_OSKeys.Bind("!v", 300, "p")                                               ,"Window:List"]
 SI["wedit"]              := ["{ESC}"                                                           ,"Window:Backto.Editor"]
 SI["wdir"]               := ["^p"                                                             ,"Window:Directory.View"]
 SI["wlayout"]            := ["^]"                                                              ,"Window:Symbol.Layout"]
@@ -122,120 +109,22 @@ SI["tedit"]              := [_OSRunTool.Bind("^+c", "editor")                   
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;; shortcut keymap definition
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-HotIfWinActive("ahk_class si4_Frame")
+HotIfWinActive(SI["win"])
 ;;;; move, edit functionality must be defined in shortcut not abbreviation for convenience
 ;;;;;;;; move
-Hotkey("$!Right",         SI_MoveNextPostion)
-Hotkey("$!Left",          SI_MovePrevPosition)
-Hotkey("$!+Up",           SI_PreviewDefinition)
-Hotkey("$!+Down",         SI_JumpToDefinition)
-;;;Hotkey("$!+Right"     ,SI_JumpToOverrideMethod)
-;;;Hotkey("$^tab"        ,SI_NextFileorTab)
-;;;Hotkey("$^+tab"       ,SI_PrevFileorTab)
-;;;Hotkey("$^w"          ,SI_CloseCurrentFile)
-Hotkey("$^+t",             SI_ReopenRecentFileorTab)
-;;;Hotkey("$^g"          ,SI_JumpToLine)
-Hotkey("$^\",             SI_JumpToMatchingBrace)
-Hotkey("$^F3",            SI_FindWordAtCurrentPosition)
+Hotkey("$!Right",         (*) => SendInput("!."))                 ;;move next position
+Hotkey("$!Left",          (*) => SendInput("!,"))                 ;;move previous position
+Hotkey("$!+Up",           (*) => SendInput(SI["spre"][1]))        ;;preview definition & type
+Hotkey("$!+Down",         (*) => SendInput("^="))                 ;;jump to definition
+Hotkey("$^+t",            (*) => _OSKeys("!f", 300, "f"))         ;;reopen recent closed tab or file
+Hotkey("$^\",             _OSSendToggle("^+[", "^+]"))            ;;goto matching brace toggle
+Hotkey("$^F3",            (*) => SendInput("!f"))                 ;;find word at current cursor
 
 ;;;;;;;;;;; edit
-Hotkey("$^y",             SI_Redo)
-Hotkey("$^d",             SI_DuplicateCurrentLine)
-Hotkey("$^+d",            SI_DeleteCurrentLine)
-;;;Hotkey("$^/"          ,SI_CommentWithLineComment)
-;;;Hotkey("$^+/"         ,SI_CommentWithBlockComment)
-Hotkey("$^+u",            SI_ToggleUpperOrLowerCase)
-;;;Hotkey("$^+i"         ,SI_IndentBlock)
+Hotkey("$^y",             (*) => SendInput("^+z"))                ;;redo
+Hotkey("$^d",             (*) => SendInput("{HOME}+{END}^c{END}{Enter}^v"))  ;;duplicate line
+Hotkey("$^+d",            (*) => SendInput("{HOME}+{END}{Del}{Del}"))        ;;delete line
+Hotkey("$^+u",            _OSSendToggle("^+u", "^u"))             ;;toggle upper or lower case
 
 ;;;;;;;;
 HotIfWinActive()
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-
-;;;;;;;; move
-SI_MoveNextPostion(*) {          ;;!Right::    ;;move next position
-    SendInput("!.")
-}
-
-SI_MovePrevPosition(*) {         ;;!Left::     ;;move previous position
-    SendInput("!,")
-}
-
-SI_PreviewDefinition(*) {        ;;!+Up::      ;;preview definition & type
-    SendInput(SI["spre"][1])
-}
-
-SI_JumpToDefinition(*) {         ;;!+Down::    ;;jump to definition
-    SendInput("^=")
-}
-
-SI_JumpToOverrideMethod(*) {     ;;!+Right::   ;;jump to Override Method
-}
-
-SI_NextFileorTab(*) {            ;;^tab::      ;;next file or tab
-    SendInput("^{tab}")
-}
-
-SI_PrevFileorTab(*) {            ;;^+tab::     ;;previous file or tab
-    SendInput("^+{tab}")
-}
-
-SI_CloseCurrentFile(*) {         ;;^w:         ;;close current file
-    SendInput(SI["fc"][1])
-}
-
-SI_ReopenRecentFileorTab(*) {
-    ;;^+t:        ;;reopen recent closed tab or file
-    SendInput("!f")
-    Sleep(300)
-    SendInput("f")
-}
-
-SI_JumpToLine(*) {               ;;^g::        ;;goto line
-    SendInput("^g")
-}
-
-SI_JumpToMatchingBrace(*) {      ;;^\::        ;;goto matching brace toggle
-    global _t1
-    SendInput((_t1 := !_t1) ? "^+[" : "^+]")
-}
-
-SI_FindWordAtCurrentPosition(*) { ;;^F3::       ;;find word at current cursor
-    SendInput("!f")
-}
-
-;;;;;;;; edit
-SI_Redo(*) {                     ;;^y::        ;;redo
-    SendInput("^+z")
-}
-
-SI_DuplicateCurrentLine(*) {     ;;^d::        ;;duplicate line
-    SendInput("{HOME}")
-    SendInput("{SHIFT DOWN}{END}{SHIFT UP}")
-    SendInput("^c")
-    SendInput("{END}{Enter}")
-    SendInput("^v")
-}
-
-SI_DeleteCurrentLine(*) {        ;;^+d::       ;;delete line
-    SendInput("{HOME}")
-    SendInput("{SHIFT DOWN}{END}{SHIFT UP}")
-    SendInput("{Del}{Del}")
-}
-
-SI_CommentWithLineComment(*) {   ;;^/::        ;;comment with line-comment
-    SendInput("^/")
-}
-
-SI_CommentWithBlockComment(*) {  ;;^+/::       ;;comment with block-comment
-    SendInput("^+/")
-}
-
-SI_ToggleUpperOrLowerCase(*) {   ;;^+u::       ;;toggle upper or lower case
-    global _t1
-    SendInput((_t1 := !_t1) ? "^+u" : "^u")
-}
-
-SI_IndentBlock(*) {              ;;^!i::       ;;indent block
-    SendInput(SI["cindent"][1])
-}

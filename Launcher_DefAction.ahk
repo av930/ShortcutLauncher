@@ -1,22 +1,44 @@
 ;;;;;;;; list of functions ;;;;;;;;;
-;;;; execute program as administrator
+;;;; action value of a program map entry: [action, tag]
+;;;;   action = "^s"                                     -> sent as hotkey string
+;;;;   action = _OSKeys.Bind("!f", 300, "o")             -> key sequence (Integer = sleep ms)
+;;;;   action = _OSPopupAction.Bind("^+a", 500, "{text}x") -> any callable object is called
+
+;;;; send keys in order, Integer items are sleep times (ms)
+_OSKeys(Steps*) {
+    for Step in Steps
+        (Step is Integer) ? Sleep(Step) : SendInput(Step)
+}
+
+
+;;;; open popup/dialog with Menu, wait DelayMs, then replace its input with Key
+;;;; Enter: confirm after the popup has filtered its list (immediate Enter can pick a stale first item)
+_OSPopupAction(Menu, DelayMs, Key, Enter := false) {
+    SendInput(Menu)
+    Sleep(DelayMs)
+    SendInput("{delete}" Key)
+    if Enter {
+        Sleep(300)
+        SendInput("{enter}")
+    }
+}
+
+
 ;;;; execute Runlist
 _OSRunMore(RunList*) {
-    for RunNum, RunItem in RunList
+    for RunItem in RunList
         Run(RunItem)
 }
 
 
+;;;; execute program as administrator
 _OSAdmin(RunList*) {
-    for RunNum, RunItem in RunList
-        try
-            Run("*RunAs " RunItem)
-        catch as e
-            return
+    for RunItem in RunList
+        try Run("*RunAs " RunItem)
 }
 
 _OSWARN(Msg) {
-    MsgBox(Msg, "Warning", 0x13)
+    MsgBox(Msg, "Warning", 0x30)
 }
 
 
@@ -27,63 +49,67 @@ _OSCopyText(CopyText) {
 }
 
 
+;;;; PathCmd copies full path of current file in the program, then run Tool with it
+;;;; Tool: "copy"(path stays in clipboard), "explorer", "cmd", "shell", "editor"
 _OSRunTool(PathCmd, Tool) {
+    A_Clipboard := ""
     Send(PathCmd)
-
-    Sleep(300)
+    if !ClipWait(1) {
+        SoundPlay("*-1")
+        return
+    }
     fullName := A_Clipboard
-    SplitPath(fullName, &name, &dir, &ext, &name_noext, &drive)
-    ;;MsgBox(name "][" dir "][" Tool)
+    SplitPath(fullName, , &dir)
 
-    if (Tool == "explorer") {
-        Run(dir)
-    } else if (Tool == "cmd") {
-        if (_OSTerminal == "")
-            Run("cmd.exe /K cd /d " dir)
+    switch Tool {
+    case "explorer":
+        Run('"' dir '"')
+    case "cmd":
+        if (_OSTerminal = "")
+            Run('cmd.exe /K cd /d "' dir '"')
         else
-            Run(_OSTerminal . " -reuse /dir " . dir)
-
-    } else if (Tool == "shell") {
-        Run("_SHELL.cmd " dir)
-    } else if (Tool == "editor") {
-        if (_OSEditor == "")
-            Run("notepad.exe " fullName)
-        else
-            Run(_OSEditor " " fullName)
+            Run('"' _OSTerminal '" -reuse /dir "' dir '"')
+    case "shell":
+        Run('_SHELL.cmd "' dir '"')
+    case "editor":
+        _OSOpenInEditor(fullName)
     }
 }
 
 
-_OSEditScript(FileName) {
-    FullPathName := A_ScriptDir . "\ProgramScripts\Launcher_for" . FileName . ".ahk"
-    if (_OSEditor == "")
-        Run("notepad.exe " FullPathName)
+_OSOpenInEditor(FullPathName) {
+    if (_OSEditor = "")
+        Run('notepad.exe "' FullPathName '"')
     else
-        Run(_OSEditor " " FullPathName)
+        Run('"' _OSEditor '" "' FullPathName '"')
+}
+
+
+_OSEditScript(FileName) {
+    _OSOpenInEditor(A_ScriptDir "\ProgramScripts\Launcher_for" FileName ".ahk")
 }
 
 
 ;;;; empty trash can
 _OSEmptyRecycleBin() {
-    buf := Buffer(20, 0)
-    DllCall("Shell32\SHQueryRecycleBinA", "Ptr", 0, "Ptr", buf)
-    if (NumGet(buf, A_PtrSize = 8 ? 12 : 4, "Int64")) {
+    ;; SHQUERYRBINFO {DWORD cbSize; __int64 i64Size; __int64 i64NumItems}: 8-byte aligned on x64, packed on x86
+    buf := Buffer(A_PtrSize = 8 ? 24 : 20, 0)
+    NumPut("UInt", buf.Size, buf)
+    if DllCall("Shell32\SHQueryRecycleBinW", "Ptr", 0, "Ptr", buf) != 0
+        return
+    if NumGet(buf, A_PtrSize = 8 ? 16 : 12, "Int64") {
         FileRecycleEmpty()
-        SoundPlay("C:\Windows\media\recycle.wav")
+        SoundPlay(A_WinDir "\media\recycle.wav")
     }
 }
 
 
-;;;; show key input history
-_OSKeyHist() {
-    KeyHistory()
+;;;; send FirstKey and SecondKey alternately on every call
+_OSSendToggle(FirstKey, SecondKey) {
+    state := false
+    return (*) => SendInput((state := !state) ? FirstKey : SecondKey)
 }
 
-
-;;;; show key input history
-_OSHotkeys() {
-    ListHotkeys()
-}
 
 ;;;; explorer exit & restart
 _OSRestartExplorer(WaitTime := 100) {

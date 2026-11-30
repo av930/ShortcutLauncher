@@ -1,20 +1,16 @@
+GroupAdd("BrowserGroup", "ahk_class Chrome_WidgetWin_1 ahk_exe chrome.exe")
+GroupAdd("BrowserGroup", "ahk_class Chrome_WidgetWin_1 ahk_exe vivaldi.exe")
+
 BW := Map()
 BW["name"] := "Browser"
-BW["prog"] := "chrome.exe"
-BW["clas"] := "Chrome_WidgetWin_1"
+BW["win"]  := "ahk_group BrowserGroup"
 BW["file"] := "Browser"
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;; unique action list
 _BWAction(Menu) {
-    ;;MsgBox(Menu)
-    SendInput("!d")
-    Sleep(50)
-    SendInput("{text}" Menu)
-
-    Sleep(300)
-    SendInput("{ENTER}")
+    _OSKeys("!d", 50, "{text}" Menu, 300, "{ENTER}")
 }
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -29,9 +25,9 @@ site_plugin := "https://chrome.google.com/webstore/category/extensions?hl=ko"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Example
 ;; SI["fa"]             := ["^s"                                                                            ,"hotkey"]
-;; SI["fb"]             := ["sendinput, ^s"                                                         ,"single command"]
-;; SI["fc"]             := ["sendinput, ^+a `n sleep, 500 `n sendinput, {text}Close All "           ,"multi commands"]
-;; SI["fd"]             := [_SIAction.Bind( "^+a", 500, "{text}File Encoding" )                     ,"function call"]
+;; SI["fb"]             := [_OSKeys.Bind("^+a", 500, "{text}Close All")                ,"key sequence, number = sleep ms"]
+;; SI["fc"]             := [_OSPopupAction.Bind( "^+a", 500, "{text}File Encoding" )                ,"function call"]
+;; SI["fd"]             := SI["fa"]                                                                          ,alias
 
 
 
@@ -40,9 +36,9 @@ site_plugin := "https://chrome.google.com/webstore/category/extensions?hl=ko"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;;;;;; program
-BW["pset"]              := ["sendinput, !d `n sendinput, {text}chrome://settings"                 ,"Program:Settings"]
-BW["pkey"]              := ["sendinput, !d `n sendinput, {text}chrome://extensions/shortcuts"     ,"Program:Shotcuts"]
-BW["pext"]              := ["sendinput, !d `n sendinput, {text}chrome://extensions",       "Program:Extension.Plugin"]
+BW["pset"]              := [_OSKeys.Bind("!d", "{text}chrome://settings")                         ,"Program:Settings"]
+BW["pkey"]              := [_OSKeys.Bind("!d", "{text}chrome://extensions/shortcuts")             ,"Program:Shotcuts"]
+BW["pext"]              := [_OSKeys.Bind("!d", "{text}chrome://extensions")                ,"Program:Extension.Plugin"]
 BW["task"]              := ["+{ESC}"                                                    ,"Program:Chrome.TaskManager"]
 BW["sec"]               := ["^+n"                                                              ,"Program:Mode.Secret"]
 
@@ -51,35 +47,11 @@ BW["sec"]               := ["^+n"                                               
 BW["his"]               := ["^h"                                                                  ,"Site:URL.History"]
 BW["play"]              := [_BWAction.Bind(site_plugin),                                          "Site:PlayStore.Go"]
 BW["book"]              := ["^+o"                                                               ,"Site:Bookmark.View"]
-;;BW["his"]               := ["sendinput, !d `n sleep, 500 `n sendinput, {text}chrome://history"    ,"Site:URL.History"]
-;;BW["play"]              := ["sendinput, !d `n sleep, 500 `n sendinput, {text}https://chrome.google.com/webstore/category/extensions?hl=ko","Site:PlayStore.Go"]
 
 
-GroupAdd("BrowserGroup", "ahk_class Chrome_WidgetWin_1 ahk_exe chrome.exe")
-GroupAdd("BrowserGroup", "ahk_class Chrome_WidgetWin_1 ahk_exe vivaldi.exe")
-
-HotIfWinActive("ahk_group BrowserGroup")
+HotIfWinActive(BW["win"])
 ;;;;;;;;;; opengrok utilities
-;;;Hotkey("$!LButton"    ,BW_SelectWord)
-;;;Hotkey("$^+u"         ,NP_ToggleUpperOrLowerCase)
-Hotkey("$^.",             BW_ListBullet)
-Hotkey("$^/",             BW_ListNumber)
-;;;Hotkey("$Control & Enter"       ,BW_AddLowInTable)
+Hotkey("$^.",             (*) => SendInput("^+b"))             ;;Confluence edit-mode, bullet-list
+Hotkey("$^/",             (*) => SendInput("{HOME}1.{space}")) ;;Confluence edit-mode, number-list (^+n conflicts with chrome incognito)
 ;;;;;;;;
 HotIfWinActive()
-
-
-;;Confluence edit-mode, bullet-list
-BW_ListBullet(*) {
-    SendInput("^+b")
-}
-
-BW_ListNumber(*) {
-    ;;sendinput, ^+n                  ;;this conflict in chrome incognition mod
-    SendInput("{HOME}1.{space}")
-}
-
-BW_AddLowInTable(*) {
-    SendInput("!{down}")
-}
-

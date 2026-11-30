@@ -1,21 +1,7 @@
 NP := Map()
 NP["name"] := "Notepad++ v7.5"
-NP["prog"] := "notepad++.exe"
-NP["clas"] := "Notepad++"
+NP["win"]  := "ahk_class Notepad\+\+"
 NP["file"] := "NotepadPlus"
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;; unique action list
-_NPAction(Menu, DelayMs, Key) {
-    ;;MsgBox(Menu, DelayMs, Key)
-    SendInput(Menu)
-
-    WinWaitActive("ahk_class #32770 ahk_exe " . NP["prog"])
-    Sleep(DelayMs)
-    SendInput("{delete}" Key)
-    SendInput("{enter}")
-    WinWaitClose("ahk_class #32770 ahk_exe " . NP["prog"])
-}
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -26,9 +12,9 @@ _NPAction(Menu, DelayMs, Key) {
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Example
 ;; SI["fa"]             := ["^s"                                                                            ,"hotkey"]
-;; SI["fb"]             := ["sendinput, ^s"                                                         ,"single command"]
-;; SI["fc"]             := ["sendinput, ^+a `n sleep, 500 `n sendinput, {text}Close All "           ,"multi commands"]
-;; SI["fd"]             := [_SIAction.Bind( "^+a", 500, "{text}File Encoding" )                     ,"function call"]
+;; SI["fb"]             := [_OSKeys.Bind("^+a", 500, "{text}Close All")                ,"key sequence, number = sleep ms"]
+;; SI["fc"]             := [_OSPopupAction.Bind( "^+a", 500, "{text}File Encoding" )                ,"function call"]
+;; SI["fd"]             := SI["fa"]                                                                          ,alias
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -36,13 +22,13 @@ _NPAction(Menu, DelayMs, Key) {
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;;;;;; program
-NP["pset"]               := ["sendinput, !t `n sendinput, p"                                       ,"Program:Settings"]
-NP["pkey"]               := ["sendinput, !t `n sendinput, {down}{down}{enter}"         ,"Program:Key.Shortcut.Setting"]
+NP["pset"]               := [_OSKeys.Bind("!t", "p")                                               ,"Program:Settings"]
+NP["pkey"]               := [_OSKeys.Bind("!t", "{down}{down}{enter}")                 ,"Program:Key.Shortcut.Setting"]
 
 
 ;;;;;;;; file
 NP["fo"]                 := ["^o"                                                                         ,"File:Open"]
-NP["fr"]                 := ["sendinput, !f `n sendinput, l"                                    ,"File:Reload.or.Sync"]
+NP["fr"]                 := [_OSKeys.Bind("!f", "l")                                            ,"File:Reload.or.Sync"]
 NP["fc"]                 := ["^w"                                                                        ,"File:Close"]
 NP["fca"]                := ["^+w"                                                                   ,"File:All.Close"]
 NP["fsa"]                := ["^+s"                                                                    ,"File:All.Save"]
@@ -58,14 +44,14 @@ NP["cfc"]                := ["!0"                                               
 
 ;;;;;;;; windows, need to install Explorer plugin
 NP["wfull"]              := ["{F11}"                                                       ,"Window:FullScreen.Toggle"]
-NP["wlist"]              := ["SoundPlay *-1"                                                   ,"Window:List.toSwitch"]
+NP["wlist"]              := [SoundPlay.Bind("*-1")                                             ,"Window:List.toSwitch"]
 NP["wedit"]              := ["{ESC}{ESC}{ESC}"                                                 ,"Window:Backto.Editor"]
 NP["wdir"]               := ["^!+e"                                                           ,"Window:Directory.View"]
 NP["wlayout"]            := ["!s"                                                              ,"Window:Symbol.Layout"]
 
 ;;;; tool 
 ;; need to install startexplorer
-NP["tpath"]              := [_OSCopyText.Bind("^+c", "copy")                          ,"Tool:FullPath.Copy, NEED2MAP"]
+NP["tpath"]              := [_OSRunTool.Bind("^+c", "copy")                           ,"Tool:FullPath.Copy, NEED2MAP"]
 NP["tt"]                 := [_OSRunTool.Bind("^+c", "explorer")                               ,"Tool:Explorer.Launch"]
 NP["tcmd"]               := [_OSRunTool.Bind("^+c", "cmd")                              ,"Tool:CommandLine.Interface"]
 NP["tedit"]              := [_OSRunTool.Bind("^+c", "editor")                         ,"Tool:OpenWith.ExternalEditor"]
@@ -76,83 +62,19 @@ NP["tedit"]              := [_OSRunTool.Bind("^+c", "editor")                   
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 
-HotIfWinActive("ahk_class Notepad++")
+HotIfWinActive(NP["win"])
 ;;;; move, edit functionality must be defined in shortcut not abbreviation for convenience
 ;;;;;;;; move
-Hotkey("$!Right",         NP_MoveNextCurPosition)
-Hotkey("$!Left",          NP_MovePrevCurPosition)
-Hotkey("$!+Right",        NP_MoveNextModiPostion)
-Hotkey("$!+Left",         NP_MovePrevModiPosition)
-
-;;;Hotkey("$!+Up"        ,NP_SearchCaller)
-;;;Hotkey("$!+Down"      ,NP_JumpToDefinition)
-;;;Hotkey("$^tab"        ,NP_NextFileorTab)
-;;;Hotkey("$^+tab"       ,NP_PrevFileorTab)
-;;;Hotkey("$^+t"         ,NP_ReopenRecentFileorTab)
-;;;Hotkey("$^g"          ,NP_JumpToLine)
-Hotkey("$^\",             NP_JumpToMatchingBrace)
-;;;Hotkey("$+Space"      ,NP_JumpOutOfMatchingBrace)      ;;   
-;;;Hotkey("$!+Left"      ,NP_FindWordAtCurrentPos)        ;;^F3
-;;;Hotkey("$!Down"       ,NP_FindWordAtCurrentPosDown)    ;;F3
-;;;Hotkey("$!Up"         ,NP_FindWordAtCurrentPosUp)      ;;+F3
+Hotkey("$!Right",         (*) => SendInput("^+-"))        ;;next cursor position
+Hotkey("$!Left",          (*) => SendInput("^-"))         ;;previous cursor position
+Hotkey("$!+Right",        (*) => SendInput("^!y"))        ;;next modified location
+Hotkey("$!+Left",         (*) => SendInput("^!z"))        ;;previous modified location
+Hotkey("$^\",             (*) => SendInput("^b"))         ;;goto matching brace toggle
 
 
 ;;;;;;;;;; edit
-;;;Hotkey("$^y"          ,NP_Redo)
-;;;Hotkey("$^d"          ,NP_DuplicateCurrentLine)
-Hotkey("$^+d",             NP_DeleteCurrentLine)
-Hotkey("$^/",              NP_CommentWithLineComment)
-Hotkey("$^+/",             NP_CommentWithBlockComment)
-;;;Hotkey("$^+u"         ,NP_ToggleUpperOrLowerCase)
-;;;Hotkey("$^+i"         ,NP_IndentBlock)
-;;;Hotkey("$^+!i"        ,NP_IndentFile)
+Hotkey("$^+d",            (*) => SendInput("^+l"))        ;;delete line
+Hotkey("$^/",             _OSSendToggle("^k", "^+k"))     ;;comment / uncomment with line-comment
+Hotkey("$^+/",            _OSSendToggle("^+q", ""))       ;;comment with block-comment (every 2nd press does nothing)
 ;;;;;;;;
 HotIfWinActive()
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-NP_MoveNextModiPostion(*) {          ;;!Right::      ;;next modified location
-    SendInput("^!y")
-}
-
-NP_MovePrevModiPosition(*) {         ;;!Left::       ;;previous modified location
-    SendInput("^!z")
-}
-
-NP_MoveNextCurPosition(*) {      ;;!Right::       ;;previous modified location
-    SendInput("^+-")
-}
-
-NP_MovePrevCurPosition(*) {      ;;!Left::       ;;previous modified location
-    SendInput("^-")
-}
-
-NP_JumpToMatchingBrace(*) {      ;;^\::        ;;goto matching brace toggle
-    SendInput("^b")
-}
-
-NP_DeleteCurrentLine(*) {        ;;^+d::       ;;delete line
-    SendInput("^+l")
-}
-
-NP_CommentWithLineComment(*) {   ;;^/::        ;;comment with line-comment
-    global _t1
-    ;;MsgBox(A_ThisHotkey)
-    SendInput((_t1 := !_t1) ? "^k" : "^+k")
-}
-
-NP_CommentWithBlockComment(*) {  ;;^+/::       ;;comment with block-comment
-    global _t2
-    SendInput((_t2 := !_t2) ? "^+q" : "")
-}
-
-NP_FindWordAtCurrentPos(*) {    ;;^F3::        ;;set word as finding-word at current cursor
-    SendInput("^{F3}")
-}
-
-NP_FindWordAtCurrentPosDown(*) { ;;F3::         ;;find word forward
-    SendInput("{F3}")
-}
-
-NP_FindWordAtCurrentPosUp(*) {   ;;+F3::       ;;find word backword
-    SendInput("+{F3}")
-}

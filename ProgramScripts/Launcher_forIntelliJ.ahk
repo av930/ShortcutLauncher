@@ -1,25 +1,14 @@
 ﻿IJ := Map()
 IJ["name"] := "IntelliJ v2018.3.2"
-IJ["prog"] := "idea64.exe"
-IJ["clas"] := "SunAwtFrame"
+IJ["win"]  := "ahk_class SunAwtFrame ahk_exe idea64\.exe"
 IJ["file"] := "IntelliJ"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;; unique action list
 _INAction(Menu, DelayMs, Key) {
-    ;MsgBox(Menu, DelayMs, Key)
-    static InitialDelay := 2000
-    SendInput(Menu)
-
-    WinWaitActive("ahk_class SunAwtFrame ahk_exe " . IJ["prog"])
-    InitialDelay += DelayMs
-
-    Sleep(InitialDelay)
-    InitialDelay := 0
-    SendInput("{delete}" Key)
-    ;;Sleep(100)
-    ;;SendInput("{enter}")
-    WinWaitClose("ahk_class SunAwtFrame ahk_exe " . IJ["prog"])
+    static FirstDelay := 2000   ;;first popup of the session opens slowly
+    _OSPopupAction(Menu, DelayMs + FirstDelay, Key)
+    FirstDelay := 0
 }
 
 
@@ -40,9 +29,9 @@ _INSync(*) {
 ;; Example
 ;; Command              := [shortcut key,                                                                       ,TAGs]
 ;; SI["fa"]             := ["^s"                                                                            ,"hotkey"]
-;; SI["fb"]             := ["sendinput, ^s"                                                         ,"single command"]
-;; SI["fc"]             := ["sendinput, ^+a `n sleep, 500 `n sendinput, {text}Close All "           ,"multi commands"]
-;; SI["fd"]             := [_SIAction.Bind( "^+a", 500, "{text}File Encoding" )                     ,"function call"]
+;; SI["fb"]             := [_OSKeys.Bind("^+a", 500, "{text}Close All")                ,"key sequence, number = sleep ms"]
+;; SI["fc"]             := [_OSPopupAction.Bind( "^+a", 500, "{text}File Encoding" )                ,"function call"]
+;; SI["fd"]             := SI["fa"]                                                                          ,alias
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -57,13 +46,11 @@ IJ["project"]            := [_INAction.Bind( "^+a", 500, "{text}Manage Projects.
 IJ["pnew"]               := [_INAction.Bind( "!f", 200, "N" ),                                  "Project: New.Project"]
 IJ["pexit"]              := [_INAction.Bind( "^+a", 500, "Close Project")                            ,"Project: Close"]
 IJ["pconf"]              := ["^!+s"                                                     ,"Project: Build Configuration"]
-;;;IJ["psync"]              := ["^!y"                                                            ,"Project: Database.Sync"]
 IJ["psync"]              := [_INSync                                                         ,"Project: Database.Sync"]
 
 
 ;;;;;;;; file
 IJ["fo"]                 := ["^+n"                                                                   ,"File: List.Open"]
-;;;IJ["fr"]                 := ["^!y"                                                              ,"File: Reload.or.Sync"]
 IJ["frecent"]            := ["^e"                                                                  ,"File: Open.Recent"]
 IJ["fc"]                 := ["^{F4}"                                                                     ,"File: Close"]
 IJ["fca"]                := [_INAction.Bind( "^+a", 500, "{text}Close All Editor Close" )         ,"File: All.Close"]
@@ -79,7 +66,7 @@ IJ["sreplace"]           := ["^+r"                                              
 IJ["sref"]               := ["!{F7}"                                                         ,"Symbol: Usage.Reference"]
 IJ["sglobal"]            := ["^!+n"                                                           ,"Symbol: List.inProject"]
 IJ["slocal"]             := ["^{F12}"                                                            ,"Symbol: List.inFile"]
-IJ["ss"]                 := ["sendinput, {shift} `n sendinput, {shift}"                      ,"Symbol: Search.AllPlace"]
+IJ["ss"]                 := [_OSKeys.Bind("{shift}", "{shift}")                              ,"Symbol: Search.AllPlace"]
 IJ["srename"]            := ["+{F6}"                                                          ,"Symbol: Rename.Smartly"]
 IJ["simpl"]              := ["^!b"                                                ,"Symbol: List.implementation.Method"]
 IJ["ssample"]            := ["!{F8}"                                                 ,"Symbol: Samplecode.Search.inWEB"]
@@ -90,7 +77,6 @@ IJ["sjump"]              := ["^b"                                               
 IJ["stype"]              := ["^+b"                                                                 ,"Symbol: Type.Jump"]
 IJ["shelp"]              := ["^q"                                                             ,"Symbol: ManualDoc.Open"]
 IJ["shelpweb"]           := ["+{F1}"                                                    ,"Symbol: ManualDoc.Open.inWEB"]
-;;IJ["shigh"]              := ["^+{F7}"                                                             ,"Symbol: Highlight"]
 IJ["shigh"]              := ["^!{F3}"                                                              ,"Symbol: Highlight"]
 
 IJ["sbook"]              := ["+{F11}"                                                        ,"Symbol: Bookmark.Manage"]
@@ -140,7 +126,7 @@ IJ["wdir"]               := ["!1"                                               
 IJ["wlayout"]            := ["!7"                                                              ,"Window: Symbol.Layout"]
 IJ["whier"]              := ["^h"                                                            ,"Window: Class.Hierarchy"]
 IJ["wcall"]              := ["^!h"                                                                ,"Window: Call.Graph"]
-IJ["wmsg"]               := ["sendinput, ^+a `n sleep, 500 `n sendinput, Tool Windows `n sleep, 300 `n sendinput, {enter} `n sleep, 200 `n sendinput, {text}build"  ,"Window: Build.Log.Message"]
+IJ["wmsg"]               := [_OSKeys.Bind("^+a", 500, "Tool Windows", 300, "{enter}", 200, "{text}build")  ,"Window: Build.Log.Message"]
 IJ["wdebug"]             := ["!5"                                                                 ,"Window: Debug.View"]
 IJ["wlog"]               := ["!6"                                                  ,"Window: Runtime.Log.Debug.Message"]
 IJ["wplug"]              := [_INAction.Bind( "^+a", 500, "Plugins")                          ,"Window: Plugin.Manager"]
@@ -181,162 +167,25 @@ IJ["tbrowser"]           := [_INAction.Bind( "^+a", 500, "{text}Device File Expl
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;; apply both of Intellij and AndroidStudio
-;HotIfWinActive("ahk_exe idea64.exe")
 HotIfWinActive("ahk_class SunAwtFrame")
 ;;;; move, edit functionality must be defined IJ shortcut not abbreviation for convenience
 ;;;Hotkey("xxxxxxx"      ,Action to do (remapped here))   ;;Orinal Key assigned to each editor
 ;;;;;;;; move
-Hotkey("$!Right",         IN_MoveNextPostion)             ;;^!Right
-Hotkey("$!Left",          IN_MovePrevPosition)            ;;^!Left
-Hotkey("$!+Up",           IN_PreviewDefinition)           ;;^+i
-Hotkey("$!+Down",         IN_JumpToDefinition)            ;;^b
-Hotkey("$!+Right",        IN_JumpToOverrideMethod)        ;;^!b
-;;;Hotkey("$^tab"        ,IN_NextFileorTab)               ;;^tab
-;;;Hotkey("$^+tab"       ,IN_PrevFileorTab)               ;;^+tab
-Hotkey("$^+o",             IN_OpenAllSymbol)               ;;^+!n
-Hotkey("$^w",              IN_CloseCurrentFile)            ;;^{F4}
-Hotkey("$^+t",             IN_ReopenRecentFileorTab)       ;;^e
-;;;Hotkey("$^g"          ,IN_JumpToLine)                  ;;^g
-Hotkey("$^\",              IN_JumpToMatchingBrace)         ;;^+m
-Hotkey("$+Space",          IN_JumpOutOfMatchingBrace)      ;;
-;;;Hotkey("$!+Left"      ,IN_FindWordAtCurrentPos)        ;;^F3
-;;;Hotkey("$!Down"       ,IN_FindWordAtCurrentPosDown)    ;;F3
-;;;Hotkey("$!Up"         ,IN_FindWordAtCurrentPosUp)      ;;+F3
+Hotkey("$!Right",         (*) => SendInput("^!{Right}"))        ;;move next position
+Hotkey("$!Left",          (*) => SendInput("^!{Left}"))         ;;move previous position
+Hotkey("$!+Up",           (*) => SendInput(IJ["spre"][1]))      ;;preview definition & type
+Hotkey("$!+Down",         (*) => SendInput("^b"))               ;;jump to definition
+Hotkey("$!+Right",        (*) => SendInput(IJ["simpl"][1]))     ;;jump to Override Method
+Hotkey("$^+o",            (*) => SendInput("{shift}{shift}"))   ;;search all symbols (search everywhere)
+Hotkey("$^w",             (*) => SendInput(IJ["fc"][1]))        ;;close current file
+Hotkey("$^+t",            (*) => SendInput(IJ["frecent"][1]))   ;;reopen recent closed tab or file
+Hotkey("$^\",             (*) => SendInput("^+m"))              ;;goto matching brace toggle
+Hotkey("$+Space",         (*) => SendInput("{Right}"))          ;;jump out of matching brace
 
 
-Hotkey("$^y",              IN_Redo)                        ;;^+z
-Hotkey("$^+d",             IN_DeleteCurrentLine)           ;;^y
-Hotkey("$^d",              IN_DuplicateCurrentLine)        ;;^d
-;;;Hotkey("$^/"          ,IN_CommentWithLineComment)      ;;^/
-;;;Hotkey("$^+/"         ,IN_CommentWithBlockComment)     ;;^+/
-;;;Hotkey("$^+u"         ,IN_ToggleUpperOrLowerCase)      ;;^+u
-;;;Hotkey("$^+i"         ,IN_IndentBlock)                 ;;^!i
+Hotkey("$^y",             (*) => SendInput("^+z"))              ;;redo
+Hotkey("$^+d",            (*) => SendInput("^y"))               ;;delete line
+Hotkey("$^d",             (*) => SendInput("^d"))               ;;duplicate line
 
 ;;;;;;;;
 HotIfWinActive()
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-
-;;;;;;;; move
-IN_MoveNextPostion(*) {          ;;!Right::    ;;move next position
-    SendInput("^!{Right}")
-}
-
-IN_MovePrevPosition(*) {         ;;!Left::     ;;move previous position
-    SendInput("^!{Left}")
-}
-
-IN_PreviewDefinition(*) {        ;;!+Up::      ;;preview definition & type
-    SendInput(IJ["spre"][1])
-}
-
-IN_JumpToDefinition(*) {         ;;!+Down::    ;;jump to definition
-    SendInput("^b")
-}
-
-IN_JumpToOverrideMethod(*) {     ;;!+Right::   ;;jump to Override Method
-    SendInput(IJ["simpl"][1])
-}
-
-IN_NextFileorTab(*) {            ;;^tab::      ;;next file or tab
-    SendInput("^{tab}")
-}
-
-IN_PrevFileorTab(*) {            ;;^+tab::     ;;previous file or tab
-    SendInput("^+{tab}")
-}
-
-IN_OpenAllSymbol(*) {            ;;^+!o:         ;;close current file
-    SendInput("{shift}")
-    SendInput("{shift}")
-}
-
-IN_CloseCurrentFile(*) {         ;;^w:         ;;close current file
-    SendInput(IJ["fc"][1])
-}
-
-IN_ReopenRecentFileorTab(*) {    ;;^+t:        ;;reopen recent closed tab or file
-;;  MsgBox(A_Hotkey)
-    SendInput(IJ["frecent"][1])
-}
-
-IN_JumpToLine(*) {               ;;^g::        ;;goto line
-    SendInput("^g")
-}
-
-IN_JumpToMatchingBrace(*) {      ;;^\::        ;;goto matching brace toggle
-    SendInput("^+m")
-}
-
-IN_JumpOutOfMatchingBrace(*) {   ;;+ ::        ;;goto matching brace toggle
-    SendInput("{Right}")
-}
-
-IN_FindWordAtCurrentPos(*) {    ;;^F3::        ;;set word as finding-word at current cursor
-    SendInput("^{F3}")
-}
-
-IN_FindWordAtCurrentPosDown(*) { ;;F3::         ;;find word at current cursor
-    SendInput("{F3}")
-}
-/*
-    sendinput, % (_t1) ? ("^{F3}") : ("{F3}")
-    Loop
-    {
-        sleep, 100
-        if !GetKeyState("Down")
-        {
-            _t1 := 0
-            break
-        }
-
-    }
-*/
-
-IN_FindWordAtCurrentPosUp(*) {   ;;+F3::       ;;find word at current cursor
-    SendInput("+{F3}")
-}
-/*
-;;    _t1 := 1
-    sendinput, % (_t1) ? ("+{F3}") : ("^{F3}+{F3}")
-    Loop
-    {
-        sleep, 100
-        if !GetKeyState("Up")
-        {
-            _t1 := 1
-            break
-        }
-    }
-*/
-
-
-
-;;;;;;;; edit
-IN_Redo(*) {                     ;;^y::        ;;redo
-    SendInput("^+z")
-}
-
-IN_DuplicateCurrentLine(*) {     ;;^d::        ;;duplicate line
-    SendInput("^d")
-}
-
-IN_DeleteCurrentLine(*) {        ;;^+d::       ;;delete line
-    SendInput("^y")
-}
-
-IN_CommentWithLineComment(*) {   ;;^/::        ;;comment with line-comment
-    SendInput("^/")
-}
-
-IN_CommentWithBlockComment(*) {  ;;^+/::       ;;comment with block-comment
-    SendInput("^+/")
-}
-
-IN_ToggleUpperOrLowerCase(*) {   ;;^+u::       ;;toggle upper or lower case
-    SendInput("^+u")
-}
-
-IN_IndentBlock(*) {              ;;^!i::       ;;indent block
-    SendInput(IJ["cindent"][1])
-}

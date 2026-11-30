@@ -1,20 +1,8 @@
-﻿ADS := IJ.Clone()
+﻿ADS := IJ.Clone()   ;;inherits IntelliJ abbreviations, IntelliJ hotkeys apply to ahk_class SunAwtFrame
 ADS["name"] := "AndroidStudio v3.0"
-ADS["prog"] := "studio64.exe"
-ADS["clas"] := "SunAwtFrame"
+ADS["win"]  := "ahk_class SunAwtFrame ahk_exe studio64\.exe"
 ADS["file"] := "AndroidStudio"
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;; unique action list
-_ASAction(Menu, DelayMs, Key) {
-    ;;MsgBox(Menu, DelayMs, Key)
-    SendInput(Menu)
-
-    WinWaitActive("ahk_class SunAwtFrame ahk_exe " . ADS["prog"])
-    Sleep(DelayMs)
-    SendInput("{delete}" Key)
-    WinWaitClose("ahk_class SunAwtFrame ahk_exe " . ADS["prog"])
-}
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;; basic rule of shortcuts
 ;;;; length of abbreviation should be under 2~5 char.
@@ -23,16 +11,8 @@ _ASAction(Menu, DelayMs, Key) {
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Example
 ;; SI["fa"]             := ["^s"                                                                            ,"hotkey"]
-;; SI["fb"]             := ["sendinput, ^s"                                                         ,"single command"]
-;; SI["fc"]             := ["sendinput, ^+a `n sleep, 500 `n sendinput, {text}Close All "           ,"multi commands"]
-;; SI["fd"]             := [_SIAction.Bind( "^+a", 500, "{text}File Encoding" )                     ,"function call"]
+;; SI["fb"]             := [_OSKeys.Bind("^+a", 500, "{text}Close All")                ,"key sequence, number = sleep ms"]
+;; SI["fc"]             := [_OSPopupAction.Bind( "^+a", 500, "{text}File Encoding" )                ,"function call"]
+;; SI["fd"]             := SI["fa"]                                                                          ,alias
 
-ADS["bb"]                := [_ASAction.Bind( "^+a", 500, "{text}Build Apk(s)")                    ,"Build: Current.APK"]
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;; shortcut keymap definition
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-HotIfWinActive("ahk_exe studio64.exe")
-;;;Hotkey("$^w"          ,AS_CloseCurrentFile)            ;;^{F4}
-HotIfWinActive()
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ADS["bb"]                := [_OSPopupAction.Bind( "^+a", 500, "{text}Build Apk(s)")               ,"Build: Current.APK"]
