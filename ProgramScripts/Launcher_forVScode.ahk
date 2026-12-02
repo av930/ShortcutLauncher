@@ -71,23 +71,23 @@ VS["shigh"]              := ["{F7}"                                             
 ;;;;;;;; code
 VS["cc"]                 := ["^{space}"                                                               ,"Code: Symbol.AutoComplete"]
 VS["cp"]                 := ["^+{space}"                                                           ,"Code: Parameter.AutoComplete"]
-VS["ci"]                 := ["+!o"                                                                    ,"Code: Import.Organize"]
-VS["cgen"]               := [_VSAction.Bind( "^+p", 100, "{text}Source Action...", true)    ,"Code: Override.Implement.Constructor.Generate"]
+VS["ci"]                 := ["+!o"                                                                        ,"Code: Import.Organize"]
+VS["cgen"]               := [_VSAction.Bind( "^+p", 100, "{text}Source Action...", true) ,"Code: Override.Implement.Constructor.Generate"]
 VS["cfix"]               := ["^."                                                                           ,"Code: Error.AutoFix"]
-VS["cerr"]               := ["{F8}"                                                                         ,"Code: Error.Next"]
+VS["cerr"]               := ["{F8}"                                                                            ,"Code: Error.Next"]
 VS["cf"]                 := ["^+]"                                                                          ,"Code: UnFold,Expand"]
 VS["cfc"]                := ["^+["                                                                             ,"Code: Fold,Close"]
-VS["ceval"]              := [_VSAction.Bind( "^+p", 100, "{text}Evaluate in Debug Console", true)        ,"Code: Expression.Evaluate"]
+VS["ceval"]              := [_VSAction.Bind( "^+p", 100, "{text}Evaluate in Debug Console", true)     ,"Code: Expression.Evaluate"]
 VS["cindent"]            := ["^]"                                                                            ,"Code: Indent.Block"]
 VS["cformat"]            := ["+!f"                                                                            ,"Code: Indent.File"]
 
 
 ;;;;;;;; build
-VS["build"]              := [_VSAction.Bind( "^+p", 100, "{text}Tasks: Run Task")                                ,"Build: List.Cmd"]
+VS["build"]              := [_VSAction.Bind( "^+p", 100, "{text}Tasks: Run Task")                               ,"Build: List.Cmd"]
 VS["bb"]                 := ["^+b"                                                                               ,"Build: Project"]
 VS["bt"]                 := VS["bb"]
-VS["bc"]                 := [_VSAction.Bind( "^+p", 100, "{text}Tasks: Run Task")                             ,"Build: Clean(pick task)"]
-VS["br"]                 := [_VSAction.Bind( "^+p", 100, "{text}Tasks: Rerun Last Task", true)                ,"Run: Again.reBuild"]
+VS["bc"]                 := [_VSAction.Bind( "^+p", 100, "{text}Tasks: Run Task")                       ,"Build: Clean(pick task)"]
+VS["br"]                 := [_VSAction.Bind( "^+p", 100, "{text}Tasks: Rerun Last Task", true)               ,"Run: Again.reBuild"]
 ;;;; prerequite: autoscroll to source, autoscroll from source need to checked in prject view
 VS["run"]                := ["^{f5}"                                                                          ,"Run: List.Cmd.Run"]
 VS["rr"]                 := [_VSAction.Bind( "^+p", 50, "{text}Run Python File in Terminal", true)        ,"Run: Run.Current.File"]
@@ -96,11 +96,11 @@ VS["rdebug"]             := ["{F5}"                                             
 
 ;;;;;;;; vcs
 VS["ver"]                := [_VSAction.Bind( "^+p", 100, "{text}Git: ")                             ,"VCS: Menu.History.Blame.ETC"]
-VS["vlog"]               := [_VSAction.Bind( "^+p", 100, "{text}Source Control Graph")                           ,"VCS: log,revert"]
+VS["vlog"]               := [_VSAction.Bind( "^+p", 100, "{text}Source Control Graph")                          ,"VCS: log,revert"]
 VS["vs"]                 := ["^+g"                                                                                  ,"VCS: Status"]
 VS["vc"]                 := [_VSAction.Bind( "^+p", 100, "{text}Git: Commit", true)                                 ,"VCS: Commit"]
-VS["va"]                 := [_VSAction.Bind( "^+p", 100, "{text}Git: Stage Changes")                                  ,"VCS: Add"]
-VS["vpush"]              := [_VSAction.Bind( "^+p", 100, "{text}Git: Push", true)                               ,"VCS: Push"]
+VS["va"]                 := [_VSAction.Bind( "^+p", 100, "{text}Git: Stage Changes")                                   ,"VCS: Add"]
+VS["vpush"]              := [_VSAction.Bind( "^+p", 100, "{text}Git: Push", true)                                     ,"VCS: Push"]
 VS["vpull"]              := [_VSAction.Bind( "^+p", 100, "{text}Git: Pull", true)                                     ,"VCS: Pull"]
 
 
@@ -110,17 +110,17 @@ VS["lveti"]              := ["^\"                                               
 
 
 ;;;;;;;; windows
-VS["window"]             := [_VSAction.Bind( "^+p", 100, "{text}View: Open View")                                ,"Window: List.Menu"]
+VS["window"]             := [_VSAction.Bind( "^+p", 100, "{text}View: Open View")                             ,"Window: List.Menu"]
 VS["wedit"]              := ["{ESC}"                                                                      ,"Window: Backto.Editor"]
 VS["wdir"]               := ["^+e"                                                                       ,"Window: Directory.View"]
-VS["wsymbol"]            := [_VSAction.Bind( "^+p", 100, "{text}Focus on Outline View", true)              ,"Window: Symbol.Layout"]
-VS["whier"]              := [_VSAction.Bind( "^+p", 100, "{text}Peek Type Hierarchy", true)               ,"Window: Class.Hierarchy"]
+VS["wsymbol"]            := [_VSAction.Bind( "^+p", 100, "{text}Focus on Outline View", true)             ,"Window: Symbol.Layout"]
+VS["whier"]              := [_VSAction.Bind( "^+p", 100, "{text}Peek Type Hierarchy", true)             ,"Window: Class.Hierarchy"]
 VS["wcall"]              := ["+!h"                                                                           ,"Window: Call.Graph"]
-VS["wmsg"]               := ["^+u"                                                                           ,"Window: Build.Log.Message(Output)"]
-VS["wdebug"]             := ["^+d"                                                                            ,"Window: Debug.View"]
-VS["wlog"]               := ["^+y"                                                            ,"Window: Runtime.Log.Debug.Message(Debug Console)"]
+VS["wmsg"]               := ["^+u"                                                            ,"Window: Build.Log.Message(Output)"]
+VS["wdebug"]             := ["^+d"                                                                           ,"Window: Debug.View"]
+VS["wlog"]               := ["^+y"                                             ,"Window: Runtime.Log.Debug.Message(Debug Console)"]
 VS["wplug"]              := [_VSAction.Bind( "^+p", 100, "{text}Extensions: Show Installed Extensions", true) ,"Window: Plugin.Extension,Manager"]
-VS["wfull"]              := ["{F11}"                                                                         ,"Window: FullScreen.Toggle"]
+VS["wfull"]              := ["{F11}"                                                                  ,"Window: FullScreen.Toggle"]
 
 
 
@@ -131,11 +131,11 @@ VS["tcmd"]               := [_OSRunTool.Bind("+!c", "cmd")                      
 VS["tshell"]             := [_OSRunTool.Bind("+!c", "shell")                                         ,"Tool: ExtraShell.Interface"]
 VS["tterm"]              := ["^+``"                                                                    ,"Tool: Terminal.Window.go"]
 VS["tedit"]              := [_OSRunTool.Bind("+!c", "editor")                                     ,"Tool: OpenWith.ExternalEditor"]
-VS["mark"]               := [_VSAction.Bind( "^+p", 100, "{text}Markdown: Open Preview")                   ,"Tool: Viewer.Markdown"]
+VS["mark"]               := [_VSAction.Bind( "^+p", 100, "{text}Markdown: Open Preview")                  ,"Tool: Viewer.Markdown"]
 VS["chat"]               := ["^!i"                                                                                 ,"Tool: ChatAI"]
 VS["ada"]                := ["^!a"                                                                                ,"Tool: ChatADA"]
 VS["chatextra"]          := [_VSAction.Bind( "^+p", 100, "{text}Chat: New Chat", true)                 ,"Tool: ChatAI.extraWindow"]
-VS["chatclear"]          := [_VSAction.Bind( "^+p", 100, "{text}Chat: Delete All Local Workspace Chat Sessions", true)  ,"Tool: ChatAI.deleteclear.AllHistory"]
+VS["chatclear"]          := [_VSAction.Bind( "^+p", 100, "{text}Chat: Delete All Local Workspace Chat Sessions", true) ,"Tool: ChatAI.deleteclear.AllHistory"]
 VS["chatexport"]         := [_VSAction.Bind( "^+p", 100, "{text}Chat: Export Chat...", true)             ,"Tool: ChatAI.exportLog"]
 
 

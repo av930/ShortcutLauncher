@@ -47,57 +47,54 @@ _CMDRun(CommandLine) {
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;;;;;; program
-CMD["pset"]              := ["^,"                                                                     ,"Program:Settings"]
-CMD["pc"]                := ["^+p"                                                             ,"Program:Command.Palette"]
-CMD["pdir"]              := [_CMDPalette.Bind("설정 파일 디렉터리 열기")                      ,"Program:Settings.Directory"]
+CMD["pset"]              := ["^,"                                                                ,"Program:Settings"]
+CMD["pc"]                := ["^+p"                                                        ,"Program:Command.Palette"]
+CMD["pdir"]              := [_CMDPalette.Bind("설정 파일 디렉터리 열기")                 ,"Program:Settings.Directory"]
 
 
 ;;;;;;;; new tab / window (profile number = order of new tab dropdown)
-CMD["tlist"]             := ["^+{space}"                                                                  ,"New:Tab.List"]
-CMD["tclone"]            := ["^+d"                                                             ,"New:Tab.Clone.Duplicate"]
-CMD["tlocal"]            := ["^+1"                                                                   ,"New:Tab.ADA.local"]
-CMD["tremote"]           := ["^+2"                                                                 ,"New:Tab.VADA.remote"]
-CMD["tpower"]            := ["^+4"                                                                  ,"New:Tab.PowerShell"]
-CMD["tcmd"]              := ["^+5"                                                                         ,"New:Tab.CMD"]
-CMD["trecent"]           := [_CMDPalette.Bind("마지막 닫힌 창 또는 탭 복원")                      ,"Tab:Restore.LastClosed"]
-CMD["twin"]              := [_CMDPalette.Bind("탭을 새 창으로 이동")                               ,"Tab:Move.toNewWindow"]
+CMD["tnew"]              := ["^+{space}"                                                             ,"New:Tab.List"]
+CMD["tclone"]            := ["^+d"                                                        ,"New:Tab.Clone.Duplicate"]
+CMD["tlocal"]            := ["^+1"                                                              ,"New:Tab.ADA.local"]
+CMD["tremote"]           := ["^+2"                                                            ,"New:Tab.VADA.remote"]
+CMD["tpower"]            := ["^+4"                                                             ,"New:Tab.PowerShell"]
+CMD["tcmd"]              := ["^+5"                                                                    ,"New:Tab.CMD"]
+CMD["trecent"]           := [_CMDPalette.Bind("마지막 닫힌 창 또는 탭 복원")                 ,"Tab:Restore.LastClosed"]
+CMD["twin"]              := [_CMDPalette.Bind("탭을 새 창으로 이동")                           ,"Tab:Move.toNewWindow"]
 
 
 ;;;;;;;; pane (split), Alt+Arrow: move focus, Alt+Shift+Arrow: resize
-CMD["wnew"]              := ["^+n"                                                                          ,"New:Window"]
-CMD["wsverical"]         := ["!+="                                                          ,"Pane:Split.Vertical(Right)"]
-CMD["wshorizen"]         := ["!+-"                                                         ,"Pane:Split.Horizontal(Down)"]
-CMD["wsplit"]            := [_CMDPalette.Bind("분할 창...")                                      ,"Pane:Split.withProfile"]
-CMD["wc"]                := ["^+w"                                                                          ,"Pane:Close"]
-CMD["wco"]               := [_CMDPalette.Bind("다른 모든 창 닫기")                                 ,"Pane:Close.AllOthers"]
-CMD["wmaxmin"]           := [_CMDPalette.Bind("창 확대/축소 토글")                                     ,"Pane:Zoom.Toggle"]
-CMD["wwin"]              := [_CMDPalette.Bind("창을 새 창으로 이동")                              ,"Pane:Move.toNewWindow"]
-CMD["wfull"]             := ["{F11}"                                                            ,"View:FullScreen.Toggle"]
-CMD["wscheme"]           := [_CMDPalette.Bind("색 구성표 선택...")                              ,"View:ColorScheme.Select"]
-
-
+CMD["wnew"]              := ["^+n"                                                                     ,"New:Window"]
+CMD["wsverical"]         := ["!+="                                                     ,"Pane:Split.Vertical(Right)"]
+CMD["wshorizen"]         := ["!+-"                                                    ,"Pane:Split.Horizontal(Down)"]
+CMD["wsplit"]            := [_CMDPalette.Bind("분할 창...")                                 ,"Pane:Split.withProfile"]
+CMD["wc"]                := ["^+w"                                                                     ,"Pane:Close"]
+CMD["wco"]               := [_CMDPalette.Bind("다른 모든 창 닫기")                            ,"Pane:Close.AllOthers"]
+CMD["wmax"]              := [_CMDPalette.Bind("창 확대/축소 토글")                                ,"Pane:Zoom.Toggle"]
+CMD["wwin"]              := [_CMDPalette.Bind("창을 새 창으로 이동")                         ,"Pane:Move.toNewWindow"]
+CMD["wfull"]             := ["{F11}"                                                       ,"View:FullScreen.Toggle"]
+CMD["wscheme"]           := [_CMDPalette.Bind("색 구성표 선택...")                         ,"View:ColorScheme.Select"]
 
 
 ;;;;;;;; string, edit, symbols
-CMD["selectall"]        := ["^+a"                                                                     ,"Edit:Select.All"]
-CMD["scopy"]             := [_CMDPalette.Bind("텍스트를 한 줄로 복사")                          ,"Edit:Copy.as.SingleLine"]
-CMD["sclear"]            := ["^+k"                                                                   ,"Edit:Buffer.Clear"]
-CMD["sexport"]           := [_CMDPalette.Bind("텍스트 내보내기")                              ,"Edit:Buffer.Export.toFile"]
-CMD["sfind"]             := ["^+f"                                                                ,"Symbol:Find.inBuffer"]
-
+CMD["selectall"]         := ["^+a"                                                                ,"Edit:Select.All"]
+CMD["scopy"]             := [_CMDPalette.Bind("텍스트를 한 줄로 복사")                      ,"Edit:Copy.as.SingleLine"]
+CMD["sclear"]            := ["^+k"                                                              ,"Edit:Buffer.Clear"]
+CMD["sexport"]           := [_CMDPalette.Bind("텍스트 내보내기")                         ,"Edit:Buffer.Export.toFile"]
+CMD["sfind"]             := ["^+f"                                                           ,"Symbol:Find.inBuffer"]
 
 
 ;;;;;;;; scroll & move
-CMD["mtop"]              := ["^{home}"                                                                     ,"Scroll:Top"]
-CMD["mbottom"]           := ["^+{end}"                                                                  ,"Scroll:Bottom"]
-CMD["mpage-"]            := ["^+{pgup}"                                                                ,"Scroll:Page.Up"]
-CMD["mpage+"]            := ["^+{pgdn}"                                                              ,"Scroll:Page.Down"]
+CMD["mtop"]              := ["^{home}"                                                                 ,"Scroll:Top"]
+CMD["mbottom"]           := ["^+{end}"                                                              ,"Scroll:Bottom"]
+CMD["mpage-"]            := ["^+{pgup}"                                                            ,"Scroll:Page.Up"]
+CMD["mpage+"]            := ["^+{pgdn}"                                                          ,"Scroll:Page.Down"]
 
 
 ;;;;;;;; tool (x = external)
-CMD["xdir"]              := [_CMDPalette.Bind("현재 작업 디렉터리 열기")            ,"Tool:Explorer.CWD(shell integration)"]
-CMD["xexplor"]           := [_CMDRun.Bind("explorer.exe .")                                  ,"Tool:Explorer.Launch.Here"]
-CMD["xcode"]             := [_CMDRun.Bind("code .")                                              ,"Tool:VScode.Open.Here"]
+CMD["xdir"]              := [_CMDPalette.Bind("현재 작업 디렉터리 열기")       ,"Tool:Explorer.CWD(shell integration)"]
+CMD["xexplor"]           := [_CMDRun.Bind("explorer.exe .")                             ,"Tool:Explorer.Launch.Here"]
+CMD["xcode"]             := [_CMDRun.Bind("code .")                                         ,"Tool:VScode.Open.Here"]
 
 
 
