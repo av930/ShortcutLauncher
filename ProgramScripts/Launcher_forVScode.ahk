@@ -1,5 +1,5 @@
 VS := Map()
-VS["name"] := "VScode v1.70"
+VS["name"] := "VScode"
 VS["win"]  := "ahk_class Chrome_WidgetWin_1 ahk_exe Code\.exe"
 VS["file"] := "VScode"
 
@@ -43,7 +43,7 @@ VS["preload"]            := [_VSAction.Bind( "^+p", 100, "{text}Reload Window" )
 
 ;;;;;;;; file
 VS["fo"]                 := ["^p"                                                                               ,"File: List.Open"]
-VS["frecent"]            := ["^p"                                                                             ,"File: Open.Recent"]
+VS["frecent"]            := ["^+t"                                                                            ,"File: Open.Recent"]
 VS["fc"]                 := ["^w"                                                                                   ,"File: Close"]
 VS["fca"]                := [_OSKeys.Bind("^k", "^w")                                                           ,"File: All.Close"]
 VS["fsa"]                := [_OSKeys.Bind("^k", "s")                                                             ,"File: All.Save"]
@@ -59,19 +59,13 @@ VS["sref"]               := ["+!{F12}"                                          
 VS["sglobal"]            := ["^t"                                                                        ,"Symbol: List.inProject"]
 VS["slocal"]             := ["^+o"                                                                          ,"Symbol: List.inFile"]
 VS["srename"]            := ["{F2}"                                                                      ,"Symbol: Rename.Smartly"]
-VS["ssample"]            := [SoundPlay.Bind("*-1")                                              ,"Symbol: Samplecode.Search.inWEB"]
 
 ;;;;;;;; symbol function
-VS["spre"]               := ["{F12}"                                                           ,"Symbol: Definition.Quick.Preview"]
+VS["spre"]               := ["!{F12}"                                                          ,"Symbol: Definition.Quick.Preview"]
 VS["sjump"]              := ["{F12}"                                                                    ,"Symbol: Definition.Jump"]
-VS["stype"]              := [_VSAction.Bind( "^+p", 100, "{text}Go to Type Definition", true)                  ,"Symbol: Type.Jump"]
-VS["shelp"]              := [_OSKeys.Bind("^k", "^i")                                                    ,"Symbol: ManualDoc.Open(Hover)"]
-VS["shelpweb"]           := [SoundPlay.Bind("*-1")                                                 ,"Symbol: ManualDoc.Open.inWEB"]
-VS["shigh"]              := ["{F7}"                                                                ,"Symbol: Highlight.Next"]
-
-;;;; bookmark is not built-in VSCode (needs Bookmarks extension)
-VS["sbook"]              := [SoundPlay.Bind("*-1")                                                       ,"Symbol: Bookmark.Manage"]
-VS["sb"]                 := [SoundPlay.Bind("*-1")                                                       ,"Symbol: Bookmark.Toggle"]
+VS["stype"]              := [_VSAction.Bind( "^+p", 100, "{text}Go to Type Definition", true)                 ,"Symbol: Type.Jump"]
+VS["shelp"]              := [_OSKeys.Bind("^k", "^i")                                             ,"Symbol: ManualDoc.Open(Hover)"]
+VS["shigh"]              := ["{F7}"                                                                      ,"Symbol: Highlight.Next"]
 
 
 ;;;;;;;; code
@@ -97,7 +91,7 @@ VS["br"]                 := [_VSAction.Bind( "^+p", 100, "{text}Tasks: Rerun Las
 ;;;; prerequite: autoscroll to source, autoscroll from source need to checked in prject view
 VS["run"]                := ["^{f5}"                                                                          ,"Run: List.Cmd.Run"]
 VS["rr"]                 := [_VSAction.Bind( "^+p", 50, "{text}Run Python File in Terminal", true)        ,"Run: Run.Current.File"]
-VS["rdebug"]             := ["^{F5}"                                                                       ,"Run: and.Start.Debug"]
+VS["rdebug"]             := ["{F5}"                                                                        ,"Run: and.Start.Debug"]
 
 
 ;;;;;;;; vcs
@@ -126,7 +120,7 @@ VS["wmsg"]               := ["^+u"                                              
 VS["wdebug"]             := ["^+d"                                                                            ,"Window: Debug.View"]
 VS["wlog"]               := ["^+y"                                                            ,"Window: Runtime.Log.Debug.Message(Debug Console)"]
 VS["wplug"]              := [_VSAction.Bind( "^+p", 100, "{text}Extensions: Show Installed Extensions", true) ,"Window: Plugin.Extension,Manager"]
-VS["wfull"]              := [_VSAction.Bind( "^+p", 100, "{text}Toggle Maximized Panel", true)        ,"Window: FullScreen.Toggle"]
+VS["wfull"]              := ["{F11}"                                                                         ,"Window: FullScreen.Toggle"]
 
 
 

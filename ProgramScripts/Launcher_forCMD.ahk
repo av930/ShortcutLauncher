@@ -107,14 +107,14 @@ CMD["xcode"]             := [_CMDRun.Bind("code .")                             
 
 HotIfWinActive(CMD["win"])
 ;;;;;;;; tab
-Hotkey("$^PgUp",           (*) => SendInput("^+{tab}"))          ;;previous tab
-Hotkey("$^PgDn",           (*) => SendInput("^{tab}"))           ;;next tab
-Hotkey("$^w",              (*) => SendInput(CMD["wc"][1]))       ;;close current tab (closes focused pane when split)
-Hotkey("$^+t",             (*) => CMD["trecent"][1]())           ;;restore last closed tab or window
+Hotkey("$^PgUp",           (*) => SendInput("^+{tab}"))           ;;previous tab
+Hotkey("$^PgDn",           (*) => SendInput("^{tab}"))            ;;next tab
+Hotkey("$^w",              (*) => SendInput(CMD["wc"][1]))        ;;close current tab (closes focused pane when split)
+Hotkey("$^+t",             (*) => CMD["trecent"][1]())            ;;restore last closed tab or window
 Hotkey("$^Home",           (*) => SendInput(CMD["mtop"][1]))      ;;scroll to top
 Hotkey("$^End",            (*) => SendInput(CMD["mbottom"][1]))   ;;scroll to bottom
-Hotkey("$PgUp",            (*) => SendInput(CMD["mpage-"][1]))   ;;scroll one page up
-Hotkey("$PgDn",            (*) => SendInput(CMD["mpage+"][1]))   ;;scroll one page down
+Hotkey("$PgUp",            (*) => SendInput(CMD["mpage-"][1]))    ;;scroll one page up
+Hotkey("$PgDn",            (*) => SendInput(CMD["mpage+"][1]))    ;;scroll one page down
 
 ;;;;;;;;
 HotIfWinActive()

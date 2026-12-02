@@ -70,7 +70,9 @@ _OSRunTool(PathCmd, Tool) {
         else
             Run('"' _OSTerminal '" -reuse /dir "' dir '"')
     case "shell":
-        Run('_SHELL.cmd "' dir '"')
+        if (SubStr(dir, -1) = ":") ;;drive root: "C:" would mean drive's current dir, and "C:\" would escape the closing quote
+            dir .= "\\"
+        Run('"' EnvGet("LOCALAPPDATA") '\Microsoft\WindowsApps\wt.exe" -d "' dir '"') ;;wt.exe is an app execution alias, Run() cannot find it by name only
     case "editor":
         _OSOpenInEditor(fullName)
     }

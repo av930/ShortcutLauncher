@@ -18,7 +18,6 @@ TraySetIcon(A_ScriptDir "\AT.ico", , true)
 #Include ProgramScripts\Launcher_forWindows.ahk
 ;;Program Editor or IDE 
 #Include ProgramScripts\Launcher_forBrowser.ahk
-#Include ProgramScripts\Launcher_forSlimjet.ahk
 #Include ProgramScripts\Launcher_forIntelliJ.ahk
 #Include ProgramScripts\Launcher_forAndroidStudio.ahk
 #Include ProgramScripts\Launcher_forEclipse.ahk
@@ -33,7 +32,7 @@ TraySetIcon(A_ScriptDir "\AT.ico", , true)
 
 ;;add_script
 ;; program maps checked in order against map["win"] (first active match wins), OS is the fallback
-Programs := [IJ, ADS, EC, NP, SI, ST, VS, BW, SCH, PP, CMD]
+Programs := [IJ, ADS, EC, NP, SI, ST, VS, BW, PP, CMD]
 
 
 OnMessage(0x218, LauncherPowerBroadcast)
