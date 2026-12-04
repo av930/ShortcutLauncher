@@ -119,7 +119,7 @@ EC["wfull"]              := ["^m"                                               
 EC["tpath"]              := [_OSRunTool.Bind("^!c", "copy")                                          ,"Tool:FullPath.Copy"]
 EC["tex"]                := [_OSRunTool.Bind("^!c", "explorer")                                    ,"Tool:Explorer.Launch"]
 EC["tt"]                 := EC["tex"]
-EC["tcmd"]               := [_OSRunTool.Bind("^!c", "cmd")                                   ,"Tool:CommandLine.Interface"]
+EC["tcmd"]               := [_OSRunTool.Bind("^!c", "terminal")                              ,"Tool:WindowsTerminal.Launch"]
 EC["tedit"]              := [_OSRunTool.Bind("^!c", "editor")                              ,"Tool:OpenWith.ExternalEditor"]
 
 

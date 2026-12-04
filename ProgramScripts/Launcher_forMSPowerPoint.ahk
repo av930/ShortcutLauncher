@@ -24,6 +24,15 @@ PP["file"] := "MSPowerPoint"
 
 ;;;;;;;; program
 PP["tt"]                 := [_OSKeys.Bind("!f", 300, "iu1")                                       ,"File:Open.FileDir"]
+
+;;;; full path of the active presentation (COM), "" when it is not saved yet or PowerPoint is not reachable
+_PPActivePath() {
+    try return _OSExistingPath(ComObjActive("PowerPoint.Application").ActivePresentation.FullName)
+    return ""
+}
+PP["tpath"]              := [_OSPathTool.Bind(_PPActivePath, "copy")                                          ,"Tool:FullPath.Copy"]
+PP["tcmd"]               := [_OSPathTool.Bind(_PPActivePath, "terminal")                                      ,"Tool:WindowsTerminal.Launch"]
+
 PP["pset"]               := [_OSKeys.Bind("!f", 300, "t")                                          ,"Program:Settings"]
 ;;;;;;;; file
 PP["fo"]                 := [_OSKeys.Bind("!f", 300, "o")                                                 ,"File:Open"]

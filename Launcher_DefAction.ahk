@@ -31,14 +31,10 @@ _OSRunMore(RunList*) {
 }
 
 
-;;;; execute program as administrator
-_OSAdmin(RunList*) {
-    for RunItem in RunList
-        try Run("*RunAs " RunItem)
-}
-
-_OSWARN(Msg) {
-    MsgBox(Msg, "Warning", 0x30)
+;;;; send FirstKey and SecondKey alternately on every call
+_OSSendToggle(FirstKey, SecondKey) {
+    state := false
+    return (*) => SendInput((state := !state) ? FirstKey : SecondKey)
 }
 
 
@@ -49,33 +45,73 @@ _OSCopyText(CopyText) {
 }
 
 
-;;;; PathCmd copies full path of current file in the program, then run Tool with it
-;;;; Tool: "copy"(path stays in clipboard), "explorer", "cmd", "shell", "editor"
-_OSRunTool(PathCmd, Tool) {
+;;;;;;;; common path tools ;;;;;;;;;
+;;;; Path = full path of the file in the active tab (or a directory)
+;;;; PathSource = callable returning the path ("" when there is none), e.g. _OSPathByKey.Bind("+!c")
+
+;;;; path of the active file copied by the program's own "copy full path" hotkey, user's clipboard is restored
+_OSPathByKey(CopyKey) {
+    SavedClip := ClipboardAll()
     A_Clipboard := ""
-    Send(PathCmd)
-    if !ClipWait(1) {
+    Send(CopyKey)
+    Path := ClipWait(1) ? A_Clipboard : ""
+    A_Clipboard := SavedClip
+    return Path
+}
+
+;;;; Tool: "explorer"(file selected), "copy"(path to clipboard), "terminal"(Windows Terminal), "editor"(open the file)
+_OSPathTool(PathSource, Tool) {
+    Path := PathSource()
+    if (Path = "") {
         SoundPlay("*-1")
         return
     }
-    fullName := A_Clipboard
-    SplitPath(fullName, , &dir)
-
     switch Tool {
     case "explorer":
-        Run('"' dir '"')
-    case "cmd":
-        if (_OSTerminal = "")
-            Run('cmd.exe /K cd /d "' dir '"')
-        else
-            Run('"' _OSTerminal '" -reuse /dir "' dir '"')
-    case "shell":
-        if (SubStr(dir, -1) = ":") ;;drive root: "C:" would mean drive's current dir, and "C:\" would escape the closing quote
-            dir .= "\\"
-        Run('"' EnvGet("LOCALAPPDATA") '\Microsoft\WindowsApps\wt.exe" -d "' dir '"') ;;wt.exe is an app execution alias, Run() cannot find it by name only
+        _OSPathExplorer(Path)
+    case "copy":
+        _OSCopyText(Path)
+    case "terminal":
+        _OSPathTerminal(Path)
     case "editor":
-        _OSOpenInEditor(fullName)
+        _OSOpenInEditor(Path)
     }
+}
+
+;;;; PathCmd = the program's "copy full path" hotkey, then run Tool with that path
+_OSRunTool(PathCmd, Tool) {
+    _OSPathTool(_OSPathByKey.Bind(PathCmd), Tool)
+}
+
+;;;; the directory itself, or the directory of the file
+_OSPathDir(Path) {
+    if InStr(FileExist(Path), "D")
+        return RTrim(Path, "\")
+    SplitPath(Path, , &dir)
+    return dir
+}
+
+;;;; Path when its folder exists (the file itself may not be saved yet), "" otherwise
+_OSExistingPath(Path) {
+    SplitPath(Path, , &dir)
+    return DirExist(dir) ? Path : ""
+}
+
+;;;; existing file: opened with the file selected, otherwise (folder, or file not saved yet) its folder is opened
+_OSPathExplorer(Path) {
+    if (FileExist(Path) != "" && !InStr(FileExist(Path), "D"))
+        Run('explorer.exe /select,"' Path '"')
+    else if InStr(FileExist(Path), "D")
+        Run('explorer.exe "' Path '"')
+    else
+        Run('explorer.exe "' _OSPathDir(Path) '"')
+}
+
+_OSPathTerminal(Path) {
+    dir := _OSPathDir(Path)
+    if (SubStr(dir, -1) = ":") ;;drive root: "C:" would mean drive's current dir, and "C:\" would escape the closing quote
+        dir .= "\\"
+    Run('"' EnvGet("LOCALAPPDATA") '\Microsoft\WindowsApps\wt.exe" -d "' dir '"') ;;wt.exe is an app execution alias, Run() cannot find it by name only
 }
 
 
@@ -89,35 +125,4 @@ _OSOpenInEditor(FullPathName) {
 
 _OSEditScript(FileName) {
     _OSOpenInEditor(A_ScriptDir "\ProgramScripts\Launcher_for" FileName ".ahk")
-}
-
-
-;;;; empty trash can
-_OSEmptyRecycleBin() {
-    ;; SHQUERYRBINFO {DWORD cbSize; __int64 i64Size; __int64 i64NumItems}: 8-byte aligned on x64, packed on x86
-    buf := Buffer(A_PtrSize = 8 ? 24 : 20, 0)
-    NumPut("UInt", buf.Size, buf)
-    if DllCall("Shell32\SHQueryRecycleBinW", "Ptr", 0, "Ptr", buf) != 0
-        return
-    if NumGet(buf, A_PtrSize = 8 ? 16 : 12, "Int64") {
-        FileRecycleEmpty()
-        SoundPlay(A_WinDir "\media\recycle.wav")
-    }
-}
-
-
-;;;; send FirstKey and SecondKey alternately on every call
-_OSSendToggle(FirstKey, SecondKey) {
-    state := false
-    return (*) => SendInput((state := !state) ? FirstKey : SecondKey)
-}
-
-
-;;;; explorer exit & restart
-_OSRestartExplorer(WaitTime := 100) {
-    PostMessage(0x12, 0, 0, , "ahk_exe explorer.exe") ; WM_Quit
-    Sleep(WaitTime)
-    PostMessage(0x12, 0, 0, , "ahk_exe explorer.exe") ; WM_Quit
-    Sleep(WaitTime)
-    Run(A_WinDir . "\explorer.exe")
 }

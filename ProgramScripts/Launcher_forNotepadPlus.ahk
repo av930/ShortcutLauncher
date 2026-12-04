@@ -1,7 +1,14 @@
 NP := Map()
-NP["name"] := "Notepad++ v7.5"
+NP["name"] := "Notepad++"
 NP["win"]  := "ahk_class Notepad\+\+"
 NP["file"] := "NotepadPlus"
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;; unique action list
+;;;; run a menu command by its id (menuCmdID.h): works regardless of menu language and shortcut settings
+_NPCommand(Id) {
+    PostMessage(0x111, Id, 0, , "A") ;;WM_COMMAND to the active Notepad++ window (multiple instances possible)
+}
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -22,18 +29,18 @@ NP["file"] := "NotepadPlus"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;;;;;; program
-NP["pset"]               := [_OSKeys.Bind("!t", "p")                                               ,"Program:Settings"]
-NP["pkey"]               := [_OSKeys.Bind("!t", "{down}{down}{enter}")                 ,"Program:Key.Shortcut.Setting"]
+NP["pset"]               := [_NPCommand.Bind(48011)                                                ,"Program:Settings"]
+NP["pkey"]               := [_NPCommand.Bind(48009)                                    ,"Program:Key.Shortcut.Setting"]
 
 
 ;;;;;;;; file
 NP["fo"]                 := ["^o"                                                                         ,"File:Open"]
-NP["fr"]                 := [_OSKeys.Bind("!f", "l")                                            ,"File:Reload.or.Sync"]
+NP["fr"]                 := ["^r"                                                               ,"File:Reload.or.Sync"]
 NP["fc"]                 := ["^w"                                                                        ,"File:Close"]
 NP["fca"]                := ["^+w"                                                                   ,"File:All.Close"]
 NP["fsa"]                := ["^+s"                                                                    ,"File:All.Save"]
 
-NP["fencode"]            := ["!+e"                                                  ,"File:Open.as.Encoding, NEED2MAP"]
+NP["fencode"]            := ["!n"                                                  ,"File:Open.as.Encoding(Encoding menu)"]
 
 
 ;;;;;;;; symbol search
@@ -42,19 +49,26 @@ NP["sr"]                 := ["^h"                                               
 NP["cfo"]                := ["!+0"                                                                    ,"Coding:Unfold"]
 NP["cfc"]                := ["!0"                                                                       ,"Coding:Fold"]
 
-;;;;;;;; windows, need to install Explorer plugin
+;;;;;;;; windows (docked panels)
 NP["wfull"]              := ["{F11}"                                                       ,"Window:FullScreen.Toggle"]
-NP["wlist"]              := [SoundPlay.Bind("*-1")                                             ,"Window:List.toSwitch"]
+NP["wlist"]              := [_NPCommand.Bind(44109)                                            ,"Window:List.toSwitch"]
 NP["wedit"]              := ["{ESC}{ESC}{ESC}"                                                 ,"Window:Backto.Editor"]
-NP["wdir"]               := ["^!+e"                                                           ,"Window:Directory.View"]
-NP["wlayout"]            := ["!s"                                                              ,"Window:Symbol.Layout"]
+NP["wdir"]               := [_NPCommand.Bind(44107)                                           ,"Window:Directory.View"]
+NP["wlayout"]            := [_NPCommand.Bind(44108)                                            ,"Window:Symbol.Layout"]
 
-;;;; tool 
-;; need to install startexplorer
-NP["tpath"]              := [_OSRunTool.Bind("^+c", "copy")                           ,"Tool:FullPath.Copy, NEED2MAP"]
-NP["tt"]                 := [_OSRunTool.Bind("^+c", "explorer")                               ,"Tool:Explorer.Launch"]
-NP["tcmd"]               := [_OSRunTool.Bind("^+c", "cmd")                              ,"Tool:CommandLine.Interface"]
-NP["tedit"]              := [_OSRunTool.Bind("^+c", "editor")                         ,"Tool:OpenWith.ExternalEditor"]
+;;;; tool
+;;;; path of the active tab is read from the window title: "[*]full path - Notepad++" (unsaved "new N" tab has no path)
+;;;; the file itself may not exist on disk (named tab not saved yet), its folder must
+_NPActivePath() {
+    if RegExMatch(WinGetTitle("A"), "^\*?(.+) - Notepad\+\+(?: \[Administrator\])?$", &M)
+        return _OSExistingPath(M[1])
+    return ""
+}
+
+NP["tpath"]              := [_OSPathTool.Bind(_NPActivePath, "copy")                       ,"Tool:FullPath.Copy"]
+NP["tt"]                 := [_OSPathTool.Bind(_NPActivePath, "explorer")                   ,"Tool:Explorer.Launch"]
+NP["tcmd"]               := [_OSPathTool.Bind(_NPActivePath, "terminal")                   ,"Tool:WindowsTerminal.Launch"]
+NP["tedit"]              := [_OSPathTool.Bind(_NPActivePath, "editor")                     ,"Tool:OpenWith.ExternalEditor"]
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -65,10 +79,9 @@ NP["tedit"]              := [_OSRunTool.Bind("^+c", "editor")                   
 HotIfWinActive(NP["win"])
 ;;;; move, edit functionality must be defined in shortcut not abbreviation for convenience
 ;;;;;;;; move
-Hotkey("$!Right",         (*) => SendInput("^+-"))        ;;next cursor position
-Hotkey("$!Left",          (*) => SendInput("^-"))         ;;previous cursor position
-Hotkey("$!+Right",        (*) => SendInput("^!y"))        ;;next modified location
-Hotkey("$!+Left",         (*) => SendInput("^!z"))        ;;previous modified location
+;;;; Notepad++ has no cursor position history (no Navigate Backward/Forward), so Alt+Left/Right is not remapped
+Hotkey("$!+Right",        (*) => _NPCommand(43067))       ;;next modified location (Change History)
+Hotkey("$!+Left",         (*) => _NPCommand(43068))       ;;previous modified location (Change History)
 Hotkey("$^\",             (*) => SendInput("^b"))         ;;goto matching brace toggle
 
 

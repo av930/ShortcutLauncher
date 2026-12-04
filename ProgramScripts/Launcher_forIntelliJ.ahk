@@ -138,8 +138,7 @@ IJ["wfull"]              := ["^+{F12}"                                          
 IJ["tpath"]              := [_OSRunTool.Bind("^+c", "copy")                                     ,"Tool: FullPath.Copy"]
 IJ["tex"]                := [_OSRunTool.Bind("^+c", "explorer")                               ,"Tool: Explorer.Launch"]
 IJ["tt"]                 := IJ["tex"]
-IJ["tcmd"]               := [_OSRunTool.Bind("^+c", "cmd")                              ,"Tool: CommandLine.Interface"]
-IJ["tshell"]             := [_OSRunTool.Bind("^+c", "shell")                             ,"Tool: ExtraShell.Interface"]
+IJ["tcmd"]               := [_OSRunTool.Bind("^+c", "terminal")                          ,"Tool: WindowsTerminal.Launch"]
 IJ["tedit"]              := [_OSRunTool.Bind("^+c", "editor")                         ,"Tool: OpenWith.ExternalEditor"]
 IJ["tbrowser"]           := [_INAction.Bind( "^+a", 500, "{text}Device File Explorer"), "Tool: TargetDevice.File.Explorer"]
 

@@ -87,7 +87,7 @@ SI["wplug"]              := ["!k"                                               
 SI["tpath"]              := [_OSRunTool.Bind("^+c", "copy")                           ,"Tool:FullPath.Copy, NEED2MAP"]
 SI["tex"]                := [_OSRunTool.Bind("^+c", "explorer")                               ,"Tool:Explorer.Launch"]
 SI["tt"]                 := SI["tex"]
-SI["tcmd"]               := [_OSRunTool.Bind("^+c", "cmd")                              ,"Tool:CommandLine.Interface"]
+SI["tcmd"]               := [_OSRunTool.Bind("^+c", "terminal")                         ,"Tool:WindowsTerminal.Launch, NEED2MAP"]
 SI["tedit"]              := [_OSRunTool.Bind("^+c", "editor")                         ,"Tool:OpenWith.ExternalEditor"]
 
 

@@ -13,7 +13,6 @@ OS["file"] := "Windows"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;;;;;; userdefined definitions
 _OSEditor               := "D:\.gradle\OneDrive\_MyProgram\_IDEditor\Notepad++\Notepad++.exe"
-_OSTerminal             := "D:\.gradle\OneDrive\_MyProgram\_Shell\_ConEmu\ConEmu64.exe"
 _OSExplorer             := "D:\.gradle\OneDrive\_MyProgram\_FileBrowser\_Q-Dir_portable\Q-Dir.exe"
 _OSFTP                  := "D:\.gradle\OneDrive\_MyProgram\_WebComm\_winscp\winscp.exe"
 _OSIMG                  := "D:\.gradle\OneDrive\_MyProgram\_MultiMedia\IrfanView\i_view32.exe"

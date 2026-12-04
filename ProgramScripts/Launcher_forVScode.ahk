@@ -125,10 +125,9 @@ VS["wfull"]              := ["{F11}"                                            
 
 
 ;;;;;;;; tool
-VS["tpath"]              := ["+!c"                                                                          ,"Tool: FullPath.Copy"]
-VS["tt"]                 := [_VSAction.Bind( "^+p", 100, "{text}Reveal in File Explorer", true)           ,"Tool: Explorer.Launch"]
-VS["tcmd"]               := [_OSRunTool.Bind("+!c", "cmd")                                          ,"Tool: CommandLine.Interface"]
-VS["tshell"]             := [_OSRunTool.Bind("+!c", "shell")                                         ,"Tool: ExtraShell.Interface"]
+VS["tpath"]              := [_OSRunTool.Bind("+!c", "copy")                                       ,"Tool: FullPath.Copy"]
+VS["tt"]                 := [_OSRunTool.Bind("+!c", "explorer")                                   ,"Tool: Explorer.Launch"]
+VS["tcmd"]               := [_OSRunTool.Bind("+!c", "terminal")                                   ,"Tool: WindowsTerminal.Launch"]
 VS["tterm"]              := ["^+``"                                                                    ,"Tool: Terminal.Window.go"]
 VS["tedit"]              := [_OSRunTool.Bind("+!c", "editor")                                     ,"Tool: OpenWith.ExternalEditor"]
 VS["mark"]               := [_VSAction.Bind( "^+p", 100, "{text}Markdown: Open Preview")                  ,"Tool: Viewer.Markdown"]

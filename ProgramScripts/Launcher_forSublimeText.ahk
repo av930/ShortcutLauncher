@@ -52,11 +52,18 @@ ST["wdir"]               := ["^k^b"                                             
 ST["wlayout"]            := ["!s"                                                              ,"Window:Symbol.Layout"]
 
 ;;;; tool
-ST["tpath"]              := [_OSRunTool.Bind("^+c", "copy")                           ,"Tool:FullPath.Copy, NEED2MAP"]
-ST["tex"]                := [_OSRunTool.Bind("^+c", "explorer")                               ,"Tool:Explorer.Launch"]
+;;;; path of the active tab is read from the window title: "full path [dirty mark] [(project)] - Sublime Text"
+_STActivePath() {
+    if RegExMatch(WinGetTitle("A"), "^(.+?)(?: [•●*])?(?: \([^()]*\))? - Sublime Text(?: \(UNREGISTERED\))?$", &M)
+        return _OSExistingPath(M[1])
+    return ""
+}
+
+ST["tpath"]              := [_OSPathTool.Bind(_STActivePath, "copy")                       ,"Tool:FullPath.Copy"]
+ST["tex"]                := [_OSPathTool.Bind(_STActivePath, "explorer")                   ,"Tool:Explorer.Launch"]
 ST["tt"]                 := ST["tex"]
-ST["tcmd"]               := [_OSRunTool.Bind("^+c", "cmd")                              ,"Tool:CommandLine.Interface"]
-ST["tedit"]              := [_OSRunTool.Bind("^+c", "editor")                         ,"Tool:OpenWith.ExternalEditor"]
+ST["tcmd"]               := [_OSPathTool.Bind(_STActivePath, "terminal")                   ,"Tool:WindowsTerminal.Launch"]
+ST["tedit"]              := [_OSPathTool.Bind(_STActivePath, "editor")                     ,"Tool:OpenWith.ExternalEditor"]
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
